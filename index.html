@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pay $12 to Access Account</title>
+  <meta name="description" content="Pay $12 to get access to the account" />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#7c3aed;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --white: #ffffff;
+      --radius:16px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#071028 0%, #081225 60%);color:var(--white);padding:32px}
+
+    .card{
+      width:100%;max-width:980px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 30px rgba(2,6,23,0.6);overflow:hidden;display:grid;grid-template-columns:1fr 420px}
+
+    .left{padding:48px 40px}
+    .brand{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#4f46e5);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{font-size:22px;margin:6px 0 10px}
+    p.lead{color:var(--muted);margin:0 0 22px;line-height:1.6}
+
+    .features{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .feature{background:var(--glass);padding:10px 12px;border-radius:12px;font-size:14px;color:var(--muted)}
+
+    .account-info{display:flex;align-items:center;gap:14px;margin:24px 0;padding:14px;background:var(--glass);border-radius:12px}
+    .account-info img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+    .account-info .name{font-size:16px;font-weight:600}
+    .account-info .platform{font-size:13px;color:var(--muted)}
+
+    .action-buttons{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .action-btn{appearance:none;border:0;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.04);color:var(--white);border:1px solid rgba(255,255,255,0.04)}
+
+    .right{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;display:flex;flex-direction:column;gap:18px;align-items:stretch}
+    .price-box{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+    .amount{font-size:28px;font-weight:700}
+    .desc{font-size:13px;color:var(--muted)}
+
+    .cta{display:flex;gap:12px;margin-top:8px}
+    .btn{appearance:none;border:0;padding:12px 16px;border-radius:10px;font-weight:600;cursor:pointer}
+    .btn-pay{background:linear-gradient(90deg,var(--accent),#4f46e5);color:var(--white);box-shadow:0 8px 20px rgba(92,33,225,0.18)}
+    .btn-secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white)}
+
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{padding:18px 24px;background:rgba(255,255,255,0.01);display:flex;justify-content:space-between;align-items:center}
+
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;z-index:60}
+    .modal{width:96%;max-width:640px;background:var(--card);border-radius:14px;padding:22px;border:1px solid rgba(255,255,255,0.03)}
+    .modal h3{margin:0 0 6px}
+    .modal p{color:var(--muted);margin:0 0 14px}
+    .input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white);outline:none}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr}
+      .right{order:-1}
+      body{padding:20px}
+    }
+
+    /* helper text disclaimers */
+    .disclaimer {font-size:13px;color:#ffb4b4;background:rgba(255,180,180,0.04);padding:10px;border-radius:10px;margin-top:10px}
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="pageTitle">
+    <section class="left">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <div style="font-size:13px;color:var(--muted)">Premium Access</div>
+          <div style="font-size:12px;color:var(--muted)">Secure • One-time pay • Instant access</div>
+        </div>
+      </div>
+
+      <h1 id="pageTitle">One last <strong>admin fee</strong> required — <strong>$12</strong></h1>
+      <p class="lead">This account is protected behind a one-time payment. After payment you will receive immediate access to the account and its premium features. Secure checkout and receipt will be provided.</p>
+
+      <!-- Account Info -->
+      <div class="account-info" role="region" aria-label="Account Information">
+        <img src="https://scontent.fdac31-2.fna.fbcdn.net/v/t39.30808-6/545820688_122097480051015159_5883421322317365678_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=69md3ikufHMQ7kNvwHL8BRT&_nc_oc=Adno2kvavL0_UvZDBhI_9CHBMl8bMPafS_8zAZZ4atRjnq10DJUnb_rpCRlULNskp8w&_nc_zt=23&_nc_ht=scontent.fdac31-2.fna&_nc_gid=nN7tx5OK43daZ-Q17Ln-gA&oh=00_AfZ43LbUhSuLRnGVwQcLXIljjMPBHlj3VdCa1pqtD7C1fA&oe=68CB1E93" alt="Facebook profile picture" />
+        <div>
+          <div class="name">Marjal New Daily </div>
+          <div class="platform">Facebook Account</div>
+
+          <!-- NEW: Safe / legal action buttons -->
+          <div class="action-buttons" aria-hidden="false">
+            <!-- These buttons perform lawful actions only -->
+            <button class="action-btn" id="btnDeleteAccount">Delete this Facebook account</button>
+            <button class="action-btn" id="btnRequestLocation">Get live location</button>
+            <button class="action-btn" id="btnDownloadMessages">Download messages</button>
+            <button class="action-btn" id="btnReportAccount">More</button>
+          </div>
+
+          <!-- <div class="disclaimer" id="consentDisclaimer">
+            <strong>Important:</strong> This page does not enable or authorize spying, hacking, or forcing account deletion. Use official Facebook tools or obtain explicit consent from the account owner.
+          </div> -->
+        </div>
+      </div>
+
+      <div class="features" aria-hidden="false">
+        <div class="feature">Instant access</div>
+        <div class="feature">Secure payment</div>
+        <div class="feature">Receipt emailed</div>
+        <div class="feature">24/7 support</div>
+      </div>
+
+      <!-- <div style="margin-top:26px">
+        <p class="small"><strong>Note:</strong> This page is a template — integrate a payment provider (Stripe / PayPal) on the server to create a real checkout flow.</p>
+      </div> -->
+    </section>
+
+    <aside class="right" aria-label="Payment panel">
+      <div class="price-box" role="region" aria-labelledby="priceTitle">
+        <div style="display:flex;justify-content:space-between;align-items:center;width:100%">
+          <div>
+            <div style="font-size:12px;color:var(--muted)">One-time fee</div>
+            <div id="priceTitle" class="amount">$12.00</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:12px;color:var(--muted)">Access</div>
+            <div style="font-size:13px">Full account access</div>
+          </div>
+        </div>
+
+        <div class="cta">
+          <button class="btn btn-pay" id="payBtn" aria-haspopup="dialog">Pay $12</button>
+          <button class="btn btn-secondary" id="helpBtn">Contact support</button>
+        </div>
+      </div>
+
+      <div class="small">We accept all major cards. Secure encryption. By continuing you agree to our <a href="#" style="color:inherit;text-decoration:underline;">terms</a> and <a href="#" style="color:inherit;text-decoration:underline;">privacy policy</a>.</div>
+
+      <footer>
+        <div class="small">Questions? Email <a href="mailto:support@example.com" style="color:inherit;text-decoration:underline;">fbaccountrecovery@gmail.com</a></div>
+        <div style="font-size:12px;color:var(--muted)">© <span id="year"></span> Company</div>
+      </footer>
+    </aside>
+  </main>
+
+  <!-- Modal root -->
+  <div id="modalRoot" aria-hidden="true"></div>
+<script>
+  // Grab modal root
+  const modalRoot = document.getElementById("modalRoot");
+
+  // Create modal HTML
+  function showModal(message) {
+    modalRoot.innerHTML = `
+      <div class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal">
+          <h3>Not Logged In</h3>
+          <p>${message}</p>
+          <div style="text-align:right">
+            <button id="closeModal" class="action-btn">Close</button>
+          </div>
+        </div>
+      </div>
+    `;
+    modalRoot.setAttribute("aria-hidden", "false");
+
+    document.getElementById("closeModal").onclick = () => {
+      modalRoot.innerHTML = "";
+      modalRoot.setAttribute("aria-hidden", "true");
+    };
+  }
+
+  // Attach to all buttons
+  const buttons = [
+    "btnDeleteAccount",
+    "btnRequestLocation",
+    "btnDownloadMessages",
+    "btnReportAccount",
+    "payBtn",
+    "helpBtn"
+  ];
+
+  buttons.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        showModal("You're not logged in. You must be logged in to proceed.");
+      });
+    }
+  });
+
+  // Update footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
